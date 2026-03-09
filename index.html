@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AutoPieza Chile — Repuestos y Accesorios</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Barlow+Condensed:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rojo: #D8200C;
+    --rojo-dark: #A81609;
+    --negro: #0C0C0C;
+    --gris-oscuro: #1A1A1A;
+    --gris-medio: #2C2C2C;
+    --gris-claro: #B0B0B0;
+    --blanco: #F5F5F0;
+    --acento: #F0A500;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background-color: var(--negro);
+    color: var(--blanco);
+    overflow-x: hidden;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(12,12,12,0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 2px solid var(--rojo);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    height: 68px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+  .logo-icon {
+    width: 40px;
+    height: 40px;
+  }
+  .logo-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 2px;
+    color: var(--blanco);
+    line-height: 1;
+  }
+  .logo-text span { color: var(--rojo); }
+
+  nav { display: flex; gap: 32px; align-items: center; }
+  nav a {
+    text-decoration: none;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gris-claro);
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--rojo); }
+
+  .header-cta {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .carrito-btn {
+    position: relative;
+    background: var(--gris-medio);
+    border: 1px solid #3a3a3a;
+    color: var(--blanco);
+    padding: 8px 20px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    letter-spacing: 1px;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.2s;
+  }
+  .carrito-btn:hover { background: var(--rojo); border-color: var(--rojo); }
+  .badge {
+    background: var(--rojo);
+    color: white;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    font-weight: 700;
+  }
+  .tel-header {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem;
+    color: var(--gris-claro);
+    letter-spacing: 0.5px;
+  }
+  .tel-header strong { color: var(--acento); }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative;
+    min-height: 520px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: var(--gris-oscuro);
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(105deg, rgba(12,12,12,0.97) 42%, rgba(216,32,12,0.18) 100%),
+      repeating-linear-gradient(
+        -55deg,
+        transparent,
+        transparent 40px,
+        rgba(255,255,255,0.015) 40px,
+        rgba(255,255,255,0.015) 41px
+      );
+  }
+  .hero-grid-pattern {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(216,32,12,0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(216,32,12,0.07) 1px, transparent 1px);
+    background-size: 60px 60px;
+    opacity: 0.6;
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 80px 40px 80px 60px;
+    max-width: 680px;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: var(--rojo);
+    color: white;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5.5rem;
+    line-height: 0.92;
+    letter-spacing: 2px;
+    color: var(--blanco);
+    margin-bottom: 16px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--rojo);
+  }
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--gris-claro);
+    line-height: 1.6;
+    margin-bottom: 36px;
+    max-width: 460px;
+  }
+  .hero-sub strong { color: var(--blanco); }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--rojo);
+    color: white;
+    border: none;
+    padding: 14px 32px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s, transform 0.15s;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 100%, 10px 100%);
+  }
+  .btn-primary:hover { background: var(--rojo-dark); transform: translateY(-2px); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--blanco);
+    border: 1.5px solid var(--gris-medio);
+    padding: 14px 32px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--rojo); color: var(--rojo); }
+
+  .hero-stats {
+    position: absolute;
+    right: 60px;
+    bottom: 50px;
+    display: flex;
+    gap: 40px;
+    z-index: 2;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem;
+    color: var(--rojo);
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gris-claro);
+  }
+  .stat-divider {
+    width: 1px;
+    background: #333;
+    height: 60px;
+    align-self: center;
+  }
+
+  /* ─── BÚSQUEDA ─── */
+  .search-section {
+    background: var(--gris-oscuro);
+    border-top: 1px solid #222;
+    border-bottom: 1px solid #222;
+    padding: 32px 60px;
+  }
+  .search-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gris-claro);
+    margin-bottom: 12px;
+  }
+  .search-bar {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .search-bar select, .search-bar input {
+    background: var(--gris-medio);
+    border: 1px solid #3a3a3a;
+    color: var(--blanco);
+    padding: 12px 18px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+    border-radius: 2px;
+    transition: border-color 0.2s;
+  }
+  .search-bar select:focus, .search-bar input:focus { border-color: var(--rojo); }
+  .search-bar select { cursor: pointer; min-width: 180px; }
+  .search-bar input { flex: 1; min-width: 220px; }
+  .search-bar input::placeholder { color: #666; }
+  .btn-buscar {
+    background: var(--rojo);
+    color: white;
+    border: none;
+    padding: 12px 32px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: background 0.2s;
+  }
+  .btn-buscar:hover { background: var(--rojo-dark); }
+
+  /* ─── CATEGORÍAS ─── */
+  .section { padding: 70px 60px; }
+  .section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 40px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    letter-spacing: 2px;
+    line-height: 1;
+  }
+  .section-title span { color: var(--rojo); }
+  .section-line {
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: var(--rojo);
+    margin-top: 8px;
+  }
+  .ver-mas {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gris-claro);
+    text-decoration: none;
+    border-bottom: 1px solid #444;
+    padding-bottom: 2px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .ver-mas:hover { color: var(--rojo); border-color: var(--rojo); }
+
+  .categorias-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .cat-card {
+    position: relative;
+    background: var(--gris-oscuro);
+    border: 1px solid #222;
+    padding: 28px 24px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+    text-decoration: none;
+    display: block;
+  }
+  .cat-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--rojo);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
+  }
+  .cat-card:hover { border-color: #3a3a3a; transform: translateY(-3px); }
+  .cat-card:hover::before { transform: scaleX(1); }
+  .cat-icon {
+    font-size: 2.4rem;
+    margin-bottom: 14px;
+    display: block;
+  }
+  .cat-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--blanco);
+    margin-bottom: 6px;
+  }
+  .cat-count {
+    font-size: 0.8rem;
+    color: var(--gris-claro);
+  }
+  .cat-arrow {
+    position: absolute;
+    top: 24px; right: 24px;
+    color: #333;
+    font-size: 1.2rem;
+    transition: color 0.2s, transform 0.2s;
+  }
+  .cat-card:hover .cat-arrow { color: var(--rojo); transform: translate(3px,-3px); }
+
+  /* ─── MARCAS POPULARES ─── */
+  .marcas-section {
+    background: var(--gris-oscuro);
+    padding: 40px 60px;
+    border-top: 1px solid #1e1e1e;
+    border-bottom: 1px solid #1e1e1e;
+  }
+  .marcas-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #555;
+    text-align: center;
+    margin-bottom: 28px;
+  }
+  .marcas-row {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+  .marca-item {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 3px;
+    color: #444;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+  .marca-item:hover { color: var(--blanco); }
+
+  /* ─── PRODUCTOS DESTACADOS ─── */
+  .productos-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  .prod-card {
+    background: var(--gris-oscuro);
+    border: 1px solid #1e1e1e;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: pointer;
+  }
+  .prod-card:hover { border-color: var(--rojo); transform: translateY(-4px); }
+  .prod-img {
+    width: 100%;
+    aspect-ratio: 4/3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    background: var(--gris-medio);
+    position: relative;
+    overflow: hidden;
+  }
+  .prod-badge {
+    position: absolute;
+    top: 12px; left: 12px;
+    background: var(--rojo);
+    color: white;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+  }
+  .prod-badge.oferta { background: var(--acento); color: var(--negro); }
+  .prod-badge.nuevo { background: #1a7a3c; }
+  .prod-body { padding: 18px; }
+  .prod-marca {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--rojo);
+    margin-bottom: 6px;
+  }
+  .prod-name {
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--blanco);
+    line-height: 1.3;
+    margin-bottom: 10px;
+  }
+  .prod-compat {
+    font-size: 0.78rem;
+    color: #666;
+    margin-bottom: 14px;
+  }
+  .prod-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .prod-precio {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    color: var(--blanco);
+    letter-spacing: 1px;
+  }
+  .prod-precio-old {
+    font-size: 0.8rem;
+    color: #555;
+    text-decoration: line-through;
+    display: block;
+    font-family: 'Barlow', sans-serif;
+  }
+  .btn-agregar {
+    background: var(--rojo);
+    border: none;
+    color: white;
+    width: 36px; height: 36px;
+    border-radius: 2px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+    flex-shrink: 0;
+  }
+  .btn-agregar:hover { background: var(--rojo-dark); }
+
+  /* ─── BANNER OFERTA ─── */
+  .banner-oferta {
+    margin: 0 60px;
+    background: var(--rojo);
+    padding: 40px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%);
+  }
+  .banner-oferta::before {
+    content: '';
+    position: absolute;
+    right: -40px; top: -40px;
+    width: 250px; height: 250px;
+    border: 40px solid rgba(255,255,255,0.06);
+    border-radius: 50%;
+  }
+  .banner-oferta::after {
+    content: '';
+    position: absolute;
+    right: 80px; bottom: -80px;
+    width: 200px; height: 200px;
+    border: 30px solid rgba(255,255,255,0.05);
+    border-radius: 50%;
+  }
+  .banner-text h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.2rem;
+    letter-spacing: 3px;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .banner-text p {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.8);
+  }
+  .banner-cta {
+    background: white;
+    color: var(--rojo);
+    border: none;
+    padding: 14px 36px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    flex-shrink: 0;
+    transition: transform 0.15s;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 100%, 8px 100%);
+  }
+  .banner-cta:hover { transform: scale(1.04); }
+
+  /* ─── MARCAS COMPATIBLES ─── */
+  .autos-section { background: var(--negro); }
+  .autos-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 14px;
+  }
+  .auto-card {
+    background: var(--gris-oscuro);
+    border: 1px solid #1e1e1e;
+    padding: 20px 14px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    text-decoration: none;
+  }
+  .auto-card:hover { border-color: var(--rojo); background: rgba(216,32,12,0.05); }
+  .auto-emoji { font-size: 2rem; display: block; margin-bottom: 10px; }
+  .auto-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--gris-claro);
+  }
+
+  /* ─── SERVICIOS ─── */
+  .servicios-section {
+    background: var(--gris-oscuro);
+    padding: 70px 60px;
+    border-top: 1px solid #1e1e1e;
+  }
+  .servicios-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: #1e1e1e;
+    border: 1px solid #1e1e1e;
+    margin-top: 40px;
+  }
+  .servicio-item {
+    background: var(--gris-oscuro);
+    padding: 32px 28px;
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+  }
+  .serv-icon {
+    font-size: 1.8rem;
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+  .serv-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--blanco);
+    margin-bottom: 6px;
+  }
+  .serv-desc {
+    font-size: 0.85rem;
+    color: var(--gris-claro);
+    line-height: 1.5;
+  }
+
+  /* ─── NEWSLETTER ─── */
+  .newsletter {
+    background: var(--negro);
+    padding: 70px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    border-top: 1px solid #1a1a1a;
+    flex-wrap: wrap;
+  }
+  .newsletter-text h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.4rem;
+    letter-spacing: 2px;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .newsletter-text h3 span { color: var(--rojo); }
+  .newsletter-text p { color: var(--gris-claro); font-size: 0.95rem; }
+  .newsletter-form {
+    display: flex;
+    gap: 0;
+    flex-wrap: wrap;
+  }
+  .newsletter-form input {
+    background: var(--gris-medio);
+    border: 1px solid #333;
+    border-right: none;
+    color: var(--blanco);
+    padding: 13px 22px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+    width: 300px;
+    border-radius: 2px 0 0 2px;
+  }
+  .newsletter-form input::placeholder { color: #555; }
+  .newsletter-form button {
+    background: var(--rojo);
+    color: white;
+    border: none;
+    padding: 13px 28px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 0 2px 2px 0;
+    transition: background 0.2s;
+  }
+  .newsletter-form button:hover { background: var(--rojo-dark); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #080808;
+    border-top: 2px solid var(--rojo);
+    padding: 60px 60px 32px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.2fr;
+    gap: 50px;
+    margin-bottom: 50px;
+  }
+  .footer-logo { margin-bottom: 16px; }
+  .footer-desc {
+    font-size: 0.88rem;
+    color: #555;
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+  .footer-social {
+    display: flex;
+    gap: 10px;
+  }
+  .social-btn {
+    width: 36px; height: 36px;
+    background: var(--gris-medio);
+    border: 1px solid #2a2a2a;
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+    text-decoration: none;
+  }
+  .social-btn:hover { background: var(--rojo); border-color: var(--rojo); }
+  .footer-col-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--blanco);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #1e1e1e;
+  }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a {
+    text-decoration: none;
+    font-size: 0.88rem;
+    color: #555;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--gris-claro); }
+  .footer-contact-item {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 14px;
+    font-size: 0.88rem;
+    color: #555;
+  }
+  .footer-contact-item strong { color: var(--gris-claro); display: block; }
+  .contact-icon { font-size: 1rem; flex-shrink: 0; margin-top: 2px; }
+  .footer-bottom {
+    border-top: 1px solid #111;
+    padding-top: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .footer-copyright {
+    font-size: 0.8rem;
+    color: #444;
+  }
+  .footer-copyright span { color: var(--rojo); }
+  .footer-bottom-links {
+    display: flex;
+    gap: 24px;
+  }
+  .footer-bottom-links a {
+    font-size: 0.78rem;
+    color: #444;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-bottom-links a:hover { color: var(--gris-claro); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-content > * {
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-content > *:nth-child(1) { animation-delay: 0.05s; }
+  .hero-content > *:nth-child(2) { animation-delay: 0.15s; }
+  .hero-content > *:nth-child(3) { animation-delay: 0.25s; }
+  .hero-content > *:nth-child(4) { animation-delay: 0.35s; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1200px) {
+    .categorias-grid { grid-template-columns: repeat(3, 1fr); }
+    .productos-grid  { grid-template-columns: repeat(3, 1fr); }
+    .autos-grid      { grid-template-columns: repeat(4, 1fr); }
+    .footer-grid     { grid-template-columns: 1fr 1fr; }
+    .servicios-grid  { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 900px) {
+    header { padding: 0 24px; }
+    nav { display: none; }
+    .hero h1 { font-size: 3.8rem; }
+    .hero-stats { display: none; }
+    .section, .marcas-section, .servicios-section, .newsletter { padding: 50px 24px; }
+    .search-section { padding: 28px 24px; }
+    .categorias-grid { grid-template-columns: repeat(2, 1fr); }
+    .productos-grid  { grid-template-columns: repeat(2, 1fr); }
+    .autos-grid      { grid-template-columns: repeat(3, 1fr); }
+    .banner-oferta   { margin: 0 24px; padding: 32px; flex-direction: column; align-items: flex-start; gap: 20px; }
+    .footer-grid     { grid-template-columns: 1fr; gap: 30px; }
+    footer           { padding: 40px 24px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<header>
+  <a href="#" class="logo">
+    <svg class="logo-icon" viewBox="0 0 40 40" fill="none">
+      <circle cx="20" cy="20" r="19" stroke="#D8200C" stroke-width="2"/>
+      <path d="M8 24 L14 14 L20 20 L26 12 L32 24" stroke="#F5F5F0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="14" cy="28" r="3" fill="#D8200C"/>
+      <circle cx="27" cy="28" r="3" fill="#D8200C"/>
+    </svg>
+    <span class="logo-text">Auto<span>Pieza</span></span>
+  </a>
+  <nav>
+    <a href="#categorias">Categorías</a>
+    <a href="#productos">Productos</a>
+    <a href="#marcas">Marcas</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <div class="header-cta">
+    <div class="tel-header">Llámanos: <strong>+56 2 2345 6789</strong></div>
+    <button class="carrito-btn">
+      🛒 Mi carro
+      <span class="badge">3</span>
+    </button>
+  </div>
+</header>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-pattern"></div>
+  <div class="hero-content">
+    <span class="hero-tag">⚡ Envío a todo Chile</span>
+    <h1>REPUESTOS<br>QUE <em>MUEVEN</em><br>CHILE</h1>
+    <p class="hero-sub">Las piezas que necesitas para tu <strong>Suzuki, Toyota, Chevrolet, Nissan</strong> y más. Stock permanente, precios reales, entrega rápida.</p>
+    <div class="hero-btns">
+      <a href="#productos" class="btn-primary">Ver repuestos</a>
+      <a href="#buscar" class="btn-secondary">Buscar por vehículo</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">+8.500</div>
+      <div class="stat-label">Productos</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <div class="stat-num">24h</div>
+      <div class="stat-label">Despacho RM</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <div class="stat-num">15+</div>
+      <div class="stat-label">Años en ruta</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BUSCADOR ═══ -->
+<section class="search-section" id="buscar">
+  <div class="search-label">🔍 Busca repuestos compatibles con tu vehículo</div>
+  <div class="search-bar">
+    <select>
+      <option value="">Marca del auto</option>
+      <option>Suzuki</option>
+      <option>Toyota</option>
+      <option>Chevrolet</option>
+      <option>Nissan</option>
+      <option>Hyundai</option>
+      <option>Kia</option>
+      <option>Mitsubishi</option>
+      <option>Ford</option>
+      <option>Volkswagen</option>
+    </select>
+    <select>
+      <option value="">Modelo</option>
+      <option>Grand Vitara</option>
+      <option>Corolla</option>
+      <option>Sail / Aveo</option>
+      <option>Frontier</option>
+      <option>Accent / Tucson</option>
+      <option>Rio / Sportage</option>
+    </select>
+    <select>
+      <option value="">Año</option>
+      <option>2024</option><option>2023</option><option>2022</option>
+      <option>2021</option><option>2020</option><option>2019</option>
+      <option>2018</option><option>2017</option><option>2016</option>
+      <option>2015</option><option>2014</option><option>2013</option>
+      <option>Antes de 2013</option>
+    </select>
+    <input type="text" placeholder="Nombre del repuesto (ej: filtro aceite, pastillas freno...)">
+    <button class="btn-buscar">Buscar →</button>
+  </div>
+</section>
+
+<!-- ═══ CATEGORÍAS ═══ -->
+<section class="section" id="categorias">
+  <div class="section-header">
+    <div>
+      <h2 class="section-title">CATEGORÍAS <span>PRINCIPALES</span></h2>
+      <span class="section-line"></span>
+    </div>
+    <a href="#" class="ver-mas">Ver todas las categorías →</a>
+  </div>
+  <div class="categorias-grid">
+    <a href="#" class="cat-card">
+      <span class="cat-icon">🛢️</span>
+      <div class="cat-name">Aceites y Lubricantes</div>
+      <div class="cat-count">340+ productos</div>
+      <span class="cat-arrow">↗</span>
+    </a>
+    <a href="#" class="cat-card">
+      <span class="cat-icon">🔧</span>
+      <div class="cat-name">Motor y Distribución</div>
+      <div class="cat-count">620+ productos</div>
+      <span class="cat-arrow">↗</span>
+    </a>
+    <a href="#" class="cat-card">
+      <span class="cat-icon">🛑</span>
+      <div class="cat-name">Frenos y Discos</div>
+      <div class="cat-count">480+ productos</div>
+      <span class="cat-arrow">↗</span>
+    </a>
+    <a href="#" class="cat-card">
+      <span class="cat-icon">🔋</span>
+      <div class="cat-name">Sistema Eléctrico</div>
+      <div class="cat-count">390+ productos</div>
+      <span class="cat-arrow">↗</span>
+    </a>
+    <a href="#" class="cat-card">
+      <span class="cat-icon">💨</span>
+      <div class="cat-name">Filtros (Aire, Aceite, Bencina)</div>
+      <div class="cat-count">210+ productos</div>
+      <span class="cat-arrow">↗</span>
+    </a>
+    <a href="#" class="cat-card">
+      <span class="cat-icon">🌡️</span>
+      <div class="cat-name">Refrigeración y Cooling</div>
+      <div class="cat-count">180+ productos</div>
+      <span class="cat-arrow">↗</span>
+    </a>
+    <a href="#" class="cat-card">
+      <span class="cat-icon">🔩</span>
+      <div class="cat-name">Suspensión y Dirección</div>
+      <div class="cat-count">560+ productos</div>
+      <span class="cat-arrow">↗</span>
+    </a>
+    <a href="#" class="cat-card">
+      <span class="cat-icon">💡</span>
+      <div class="cat-name">Luces y Señalización</div>
+      <div class="cat-count">290+ productos</div>
+      <span class="cat-arrow">↗</span>
+    </a>
+  </div>
+</section>
+
+<!-- ═══ MARCAS ═══ -->
+<div class="marcas-section" id="marcas">
+  <div class="marcas-label">Marcas de repuestos que distribuimos</div>
+  <div class="marcas-row">
+    <div class="marca-item">NGK</div>
+    <div class="marca-item">BOSCH</div>
+    <div class="marca-item">MOBIL</div>
+    <div class="marca-item">FRAM</div>
+    <div class="marca-item">MOOG</div>
+    <div class="marca-item">ACDelco</div>
+    <div class="marca-item">BREMBO</div>
+    <div class="marca-item">VALEO</div>
+    <div class="marca-item">GATES</div>
+    <div class="marca-item">MANN</div>
+  </div>
+</div>
+
+<!-- ═══ PRODUCTOS ═══ -->
+<section class="section" id="productos">
+  <div class="section-header">
+    <div>
+      <h2 class="section-title">MÁS <span>VENDIDOS</span></h2>
+      <span class="section-line"></span>
+    </div>
+    <a href="#" class="ver-mas">Ver catálogo completo →</a>
+  </div>
+  <div class="productos-grid">
+
+    <div class="prod-card">
+      <div class="prod-img">
+        🛢️
+        <span class="prod-badge oferta">−18%</span>
+      </div>
+      <div class="prod-body">
+        <div class="prod-marca">Mobil 1</div>
+        <div class="prod-name">Aceite Sintético 5W-30 1L</div>
+        <div class="prod-compat">Compatible: Suzuki, Toyota, Hyundai</div>
+        <div class="prod-footer">
+          <div>
+            <span class="prod-precio-old">$12.990</span>
+            <span class="prod-precio">$10.590</span>
+          </div>
+          <button class="btn-agregar">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img">
+        🔴
+        <span class="prod-badge">Stock</span>
+      </div>
+      <div class="prod-body">
+        <div class="prod-marca">Brembo</div>
+        <div class="prod-name">Pastillas de Freno Delantera</div>
+        <div class="prod-compat">Toyota Corolla 2014–2022</div>
+        <div class="prod-footer">
+          <span class="prod-precio">$28.900</span>
+          <button class="btn-agregar">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img">
+        ⚡
+        <span class="prod-badge nuevo">Nuevo</span>
+      </div>
+      <div class="prod-body">
+        <div class="prod-marca">NGK</div>
+        <div class="prod-name">Bujías Iridio (Set x4)</div>
+        <div class="prod-compat">Chevrolet Sail / Aveo 1.4–1.6</div>
+        <div class="prod-footer">
+          <span class="prod-precio">$18.500</span>
+          <button class="btn-agregar">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img">
+        💨
+        <span class="prod-badge oferta">−12%</span>
+      </div>
+      <div class="prod-body">
+        <div class="prod-marca">MANN</div>
+        <div class="prod-name">Filtro de Aire Motor</div>
+        <div class="prod-compat">Nissan Frontier 2.5 Diesel</div>
+        <div class="prod-footer">
+          <div>
+            <span class="prod-precio-old">$9.900</span>
+            <span class="prod-precio">$8.700</span>
+          </div>
+          <button class="btn-agregar">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img">🌡️</div>
+      <div class="prod-body">
+        <div class="prod-marca">Gates</div>
+        <div class="prod-name">Kit Correa de Distribución + Tensores</div>
+        <div class="prod-compat">Hyundai Accent / Tucson 2.0</div>
+        <div class="prod-footer">
+          <span class="prod-precio">$72.000</span>
+          <button class="btn-agregar">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img">
+        🔩
+        <span class="prod-badge">Stock</span>
+      </div>
+      <div class="prod-body">
+        <div class="prod-marca">Moog</div>
+        <div class="prod-name">Rotula Superior Delantera</div>
+        <div class="prod-compat">Suzuki Grand Vitara 2005–2020</div>
+        <div class="prod-footer">
+          <span class="prod-precio">$34.500</span>
+          <button class="btn-agregar">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img">
+        💡
+        <span class="prod-badge oferta">−22%</span>
+      </div>
+      <div class="prod-body">
+        <div class="prod-marca">Bosch</div>
+        <div class="prod-name">Ampolleta H7 55W (Par)</div>
+        <div class="prod-compat">Universal (consultar)</div>
+        <div class="prod-footer">
+          <div>
+            <span class="prod-precio-old">$7.500</span>
+            <span class="prod-precio">$5.850</span>
+          </div>
+          <button class="btn-agregar">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img">🔋</div>
+      <div class="prod-body">
+        <div class="prod-marca">ACDelco</div>
+        <div class="prod-name">Batería 60 Ah 12V Libre Mantenimiento</div>
+        <div class="prod-compat">Kia Rio / Sportage / Soul</div>
+        <div class="prod-footer">
+          <span class="prod-precio">$89.900</span>
+          <button class="btn-agregar">+</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ BANNER ═══ -->
+<div class="banner-oferta">
+  <div class="banner-text">
+    <h2>MANTENCIÓN COMPLETA<br>HASTA 30% OFF</h2>
+    <p>Kit aceite + filtros + bujías para los modelos más populares. Oferta válida hasta el 31 de marzo.</p>
+  </div>
+  <a href="#" class="banner-cta">Ver oferta →</a>
+</div>
+
+<!-- ═══ AUTOS ═══ -->
+<section class="section autos-section">
+  <div class="section-header">
+    <div>
+      <h2 class="section-title">REPUESTOS POR <span>VEHÍCULO</span></h2>
+      <span class="section-line"></span>
+    </div>
+  </div>
+  <div class="autos-grid">
+    <a href="#" class="auto-card"><span class="auto-emoji">🚙</span><span class="auto-name">Suzuki Grand Vitara</span></a>
+    <a href="#" class="auto-card"><span class="auto-emoji">🚗</span><span class="auto-name">Toyota Corolla</span></a>
+    <a href="#" class="auto-card"><span class="auto-emoji">🚗</span><span class="auto-name">Chevrolet Sail</span></a>
+    <a href="#" class="auto-card"><span class="auto-emoji">🛻</span><span class="auto-name">Nissan Frontier</span></a>
+    <a href="#" class="auto-card"><span class="auto-emoji">🚗</span><span class="auto-name">Hyundai Accent</span></a>
+    <a href="#" class="auto-card"><span class="auto-emoji">🚗</span><span class="auto-name">Kia Rio</span></a>
+    <a href="#" class="auto-card"><span class="auto-emoji">🚙</span><span class="auto-name">Mitsubishi ASX</span></a>
+    <a href="#" class="auto-card"><span class="auto-emoji">🛻</span><span class="auto-name">Toyota Hilux</span></a>
+    <a href="#" class="auto-card"><span class="auto-emoji">🚗</span><span class="auto-name">Chevrolet Aveo</span></a>
+    <a href="#" class="auto-card"><span class="auto-emoji">🚙</span><span class="auto-name">Kia Sportage</span></a>
+    <a href="#" class="auto-card"><span class="auto-emoji">🚗</span><span class="auto-name">Volkswagen Gol</span></a>
+    <a href="#" class="auto-card"><span class="auto-emoji">🚙</span><span class="auto-name">Ford Escape</span></a>
+  </div>
+</section>
+
+<!-- ═══ SERVICIOS ═══ -->
+<section class="servicios-section">
+  <div class="section-header">
+    <div>
+      <h2 class="section-title">¿POR QUÉ <span>AUTOPIEZA?</span></h2>
+      <span class="section-line"></span>
+    </div>
+  </div>
+  <div class="servicios-grid">
+    <div class="servicio-item">
+      <span class="serv-icon">🚚</span>
+      <div>
+        <div class="serv-title">Despacho Rápido</div>
+        <div class="serv-desc">Entrega en 24 hrs para la RM. Envíos a todo Chile en 2 a 5 días hábiles por Starken o Chilexpress.</div>
+      </div>
+    </div>
+    <div class="servicio-item">
+      <span class="serv-icon">✅</span>
+      <div>
+        <div class="serv-title">Repuestos Garantizados</div>
+        <div class="serv-desc">Solo vendemos piezas originales y de primera línea. Todos los productos con garantía de fábrica.</div>
+      </div>
+    </div>
+    <div class="servicio-item">
+      <span class="serv-icon">💬</span>
+      <div>
+        <div class="serv-title">Asesoría Técnica</div>
+        <div class="serv-desc">Nuestro equipo de mecánicos te ayuda a encontrar el repuesto correcto. Chat, teléfono o WhatsApp.</div>
+      </div>
+    </div>
+    <div class="servicio-item">
+      <span class="serv-icon">💳</span>
+      <div>
+        <div class="serv-title">Pago Fácil</div>
+        <div class="serv-desc">Webpay, tarjetas de crédito/débito, transferencia bancaria y hasta 12 cuotas sin interés con Banco Estado.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ NEWSLETTER ═══ -->
+<section class="newsletter">
+  <div class="newsletter-text">
+    <h3>OFERTAS Y <span>NOVEDADES</span></h3>
+    <p>Suscríbete y recibe alertas de precios, stock y promociones exclusivas.</p>
+  </div>
+  <div class="newsletter-form">
+    <input type="email" placeholder="tu@correo.cl">
+    <button>Suscribirme →</button>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer id="contacto">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">
+        <span style="font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:2px;color:var(--blanco)">Auto<span style="color:var(--rojo)">Pieza</span></span>
+      </div>
+      <p class="footer-desc">Tu distribuidor de repuestos automotrices en Chile. Más de 15 años entregando piezas de calidad para mantener tu vehículo en ruta.</p>
+      <div class="footer-social">
+        <a href="#" class="social-btn">📘</a>
+        <a href="#" class="social-btn">📷</a>
+        <a href="#" class="social-btn">💬</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Navegación</div>
+      <ul class="footer-links">
+        <li><a href="#">Inicio</a></li>
+        <li><a href="#">Categorías</a></li>
+        <li><a href="#">Ofertas</a></li>
+        <li><a href="#">Marcas</a></li>
+        <li><a href="#">Blog mecánico</a></li>
+        <li><a href="#">¿Quiénes somos?</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Categorías top</div>
+      <ul class="footer-links">
+        <li><a href="#">Aceites y Lubricantes</a></li>
+        <li><a href="#">Frenos y Discos</a></li>
+        <li><a href="#">Motor y Distribución</a></li>
+        <li><a href="#">Filtros</a></li>
+        <li><a href="#">Suspensión</a></li>
+        <li><a href="#">Sistema Eléctrico</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Contacto</div>
+      <div class="footer-contact-item">
+        <span class="contact-icon">📍</span>
+        <div><strong>Dirección</strong>Av. Américo Vespucio 4321, Quilicura, Santiago</div>
+      </div>
+      <div class="footer-contact-item">
+        <span class="contact-icon">📞</span>
+        <div><strong>Teléfono</strong>+56 2 2345 6789</div>
+      </div>
+      <div class="footer-contact-item">
+        <span class="contact-icon">📱</span>
+        <div><strong>WhatsApp</strong>+56 9 8765 4321</div>
+      </div>
+      <div class="footer-contact-item">
+        <span class="contact-icon">✉️</span>
+        <div><strong>Correo</strong>ventas@autopieza.cl</div>
+      </div>
+      <div class="footer-contact-item">
+        <span class="contact-icon">🕐</span>
+        <div><strong>Horario</strong>Lun–Vie 8:30–18:30 / Sáb 9:00–14:00</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copyright">© 2025 <span>AutoPieza Chile</span> — Todos los derechos reservados</div>
+    <div class="footer-bottom-links">
+      <a href="#">Términos y condiciones</a>
+      <a href="#">Política de devoluciones</a>
+      <a href="#">Privacidad</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
